@@ -27,10 +27,11 @@ target_include_directories(${PROJECT_NAME} PRIVATE include)
 
 target_link_libraries(${PROJECT_NAME} sfml-window sfml-graphics sfml-system)
 
-configure_file(
-    ${CMAKE_SOURCE_DIR}/assets/fonts/Roboto-Black.ttf
-    ${CMAKE_BINARY_DIR}/Roboto-Black.ttf
-    COPYONLY
+add_custom_command(
+    TARGET ${PROJECT_NAME} POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            "${CMAKE_CURRENT_SOURCE_DIR}/assets/fonts/Roboto-black.ttf"
+            "$<TARGET_FILE_DIR:${PROJECT_NAME}>"
 )
 
 # --- SEKCJA TESTÓW JEDNOSTKOWYCH ---
