@@ -4,19 +4,19 @@
 
 int main() {
 	
-	sf::RenderWindow window{ sf::VideoMode(800,400),"TicTacToc",sf::Style::Close };
+	sf::RenderWindow window{ sf::VideoMode(800,400),"TicTacToe",sf::Style::Close };
 	window.setFramerateLimit(60);
 
 	StateManager manager;
 	ResourceManager rsManager;
 
-	StateArguments statsArguments{
+	StateArguments stateArguments {
 		window,
 		manager,
 		rsManager
 	};
 
-	manager.PushState(std::make_unique<MenuState>(statsArguments));
+	manager.PushState(std::make_unique<MenuState>(stateArguments));
 
 	while (window.isOpen()) {
 		sf::Event event;
